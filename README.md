@@ -1,63 +1,44 @@
-📋 Clipboard Notes - A Minimalist Notes Extension
-A lightweight, manual-first Chrome extension for quickly capturing and managing notes. Designed with a clean, professional UI, a high-contrast dark mode, and an intuitive click-to-copy workflow.
+# 📋 Clipboard Notes
 
-Features
-Manual Note Creation: A dedicated interface to add notes with a custom title and content.
+Your minimalist notepad, always just a click away. Clipboard Notes is a lightweight, private, and manual-first Chrome extension for capturing thoughts and snippets without ever leaving your browser.
 
-Click-to-Copy: Simply click anywhere on a note card to instantly copy its full content to your clipboard.
+---
 
-Favourites System: Mark important notes as favourites to keep them in a separate, easy-to-access section.
+### ✨ Key Features
 
-Real-time Search: A dynamic search bar filters all your notes by title or content as you type.
+* ✍️ **Effortless Manual Entry**: A clean, straightforward form to add notes with a title and content.
+* ⚡ **Instant Click-to-Copy**: Click anywhere on a note's body to instantly copy its full content. A subtle animation confirms the action.
+* ⭐ **Favorites System**: Keep crucial notes pinned to the top in a dedicated "Favorites" section. Favourited notes can also be edited.
+* 🔍 **Real-time Search**: Instantly filter through all your notes with a dynamic search bar that responds as you type.
+* 🌙 **Polished Dark Mode**: A high-contrast, professionally designed dark theme that's easy on the eyes.
+* 🔒 **100% Local & Private**: All notes are stored securely on your local machine. Nothing is ever sent to the cloud.
 
-Sleek Dark Mode: A professional, high-contrast dark theme that's easy on the eyes.
+---
 
-Clean & Compact UI: The interface is designed to be space-efficient and intuitive, allowing you to manage notes without clutter.
+### 🚀 Getting Started
 
-Local Storage: All notes are stored securely and privately on your local machine using chrome.storage.local.
+To get this extension running locally, follow these simple steps:
 
-How It Works
-Click the ➕ icon in the header to open the "New Note" form.
+1.  **Download the Project**
+    * Download the `.zip` file of this project and unzip it, or clone the repository to your local machine.
 
-Fill in the title and content, then click Save. Your note will appear in the "All Notes" section.
+2.  **Enable Developer Mode in Chrome**
+    * Open Chrome and navigate to `chrome://extensions`.
+    * In the top-right corner, enable the **Developer mode** toggle.
 
-Click anywhere on the note's card to instantly copy its content. The card will flash green as a confirmation.
+3.  **Load the Extension**
+    * Click the **`Load unpacked`** button.
+    * In the file selection dialog, select the entire project folder (the one containing `manifest.json`).
 
-Use the ⭐ icon to move a note to your Favourites.
+4.  **You're All Set!**
+    * The Clipboard Notes icon will now appear in your Chrome toolbar. Click it to get started.
 
-Use the ✏️ icon on a favourite note to edit its title and content.
+---
 
-Use the 🗑️ icon on a regular note to delete it permanently.
+### 🛠️ Technology Stack
 
-🛠️ Installation
-To install and use this extension locally, follow these steps:
+This extension is built with web-native technologies, keeping it fast and lightweight.
 
-Download the Code: Download and unzip the project folder, or clone the repository.
-
-Open Chrome Extensions: Open Google Chrome and navigate to chrome://extensions.
-
-Enable Developer Mode: In the top-right corner of the extensions page, toggle the "Developer mode" switch to ON.
-
-Load the Extension:
-
-Click the "Load unpacked" button that appears on the top-left.
-
-In the file selection window, navigate to and select the entire project folder (the one containing manifest.json).
-
-Done! The "Clipboard Notes" icon will now appear in your Chrome toolbar.
-
-📂 Files Included
-The project is structured with the following files:
-
-manifest.json: The core configuration file for the Chrome extension.
-
-popup.html: The HTML structure for the extension's popup window.
-
-popup.js: Handles all user interactions, data management, and UI rendering.
-
-styles.css: Contains all the styling for a clean, modern, and responsive UI, including the dark mode theme.
-
-icon.png: The extension's icon displayed in the Chrome toolbar.
-
-License
-This project is licensed under the MIT License.
+* **HTML5** for the core structure.
+* **CSS3** for all styling, including Flexbox for layouts and custom properties for theming.
+* **Plain (Vanilla) JavaScript** for all logic, DOM manipulation, and interaction with Chrome's Storage API.
