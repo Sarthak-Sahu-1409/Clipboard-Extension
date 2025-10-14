@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clipboard Notes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-title">📋 Clipboard Notes</div>
+            <div class="header-actions">
+                <button class="header-btn" id="addNoteBtn" title="Add New Note">➕</button>
+                <button class="theme-toggle" id="themeToggle" title="Toggle Theme">☀️</button>
+            </div>
+        </div>
+
+        <input
+            type="text"
+            class="search-box"
+            id="searchBox"
+            placeholder="🔍 Search notes..."
+        >
+
+        <div class="content-area" id="contentArea">
+            <div class="section" id="manualAddSection" style="display: none;">
+                <div class="section-title">New Note</div>
+                <div class="edit-form">
+                    <input type="text" id="newNoteTitle" placeholder="Note title">
+                    <textarea id="newNoteContent" placeholder="Note content"></textarea>
+                    <div class="edit-actions">
+                        <button class="save-btn" id="saveNewNoteBtn">✓ Save</button>
+                        <button class="cancel-btn" id="cancelNewNoteBtn">✕ Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" id="favouritesSection" style="display: none;">
+                <div class="section-title">⭐ Favourites</div>
+                <div id="favouritesContainer"></div>
+            </div>
+
+            <div class="section" id="recentSection">
+                <div class="section-title">All Notes</div>
+                <div id="recentContainer"></div>
+            </div>
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>

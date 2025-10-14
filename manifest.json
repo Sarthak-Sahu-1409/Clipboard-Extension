@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Clipboard Notes",
+  "version": "1.1",
+  "description": "A manual notes app with favorites, pin, edit, and smart search.",
+  "permissions": [
+    "storage",
+    "clipboardWrite"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Clipboard Notes"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
