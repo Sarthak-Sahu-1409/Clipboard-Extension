@@ -1,17 +1,36 @@
 # 📋 Clipboard Notes
 
-Your minimalist notepad, always just a click away. Clipboard Notes is a lightweight, private, and manual-first Chrome extension for capturing thoughts and snippets without ever leaving your browser.
+Your minimalist notepad, always just a click away. Clipboard Notes is a lightweight, private, and manual-first Chrome extension for capturing thoughts, snippets and images without ever leaving your browser.
 
 ---
 
 ### ✨ Key Features
 
-* ✍️ **Effortless Manual Entry**: A clean, straightforward form to add notes with a title and content.
-* ⚡ **Instant Click-to-Copy**: Click anywhere on a note's body to instantly copy its full content. A subtle animation confirms the action.
-* ⭐ **Favorites System**: Keep crucial notes pinned to the top in a dedicated "Favorites" section. Favourited notes can also be edited.
-* 🔍 **Real-time Search**: Instantly filter through all your notes with a dynamic search bar that responds as you type.
-* 🌙 **Polished Dark Mode**: A high-contrast, professionally designed dark theme that's easy on the eyes.
-* 🔒 **100% Local & Private**: All notes are stored securely on your local machine. Nothing is ever sent to the cloud.
+* ✍️ **Effortless Manual Entry**: Click **Add note**, type and save. A title is optional. If the popup closes before you save, your draft is there when you open it again.
+* 🖼️ **Images Too**: Paste an image with Ctrl+V (⌘V on a Mac), or use **Add image** in the form. A note holds either text or one image.
+* ⚡ **Instant Click-to-Copy**: Click anywhere on a note to copy its full text or its image. A green "Copied" confirms it.
+* ⭐ **Favourites**: Keep crucial notes at the top in their own "Favourites" section.
+* ✏️ **Edit and Delete**: Every note can be edited or deleted. If you delete one by mistake, click **Undo** in the message, which stays for 8 seconds.
+* 🔍 **Real-time Search**: Filter your notes as you type. Text notes are found by title or content, images by title.
+* 🌙 **Dark by Default**: Prefer light? Use the sun button at the top. Your choice is remembered.
+* ⌨️ **Keyboard Friendly**: Every action works with Tab, Enter and Space. Ctrl+Enter saves the form you are typing in.
+* 🔒 **100% Local**: Your notes stay on this device. Nothing is ever sent to the cloud.
+
+---
+
+### 🖼️ About Images
+
+* You can add PNG, JPEG, WebP and GIF images, up to 10 MB each.
+* The original file is stored unchanged.
+* Chrome only accepts PNG images on the clipboard, so other formats are copied as PNG, at full size. An animated GIF is copied as its first frame.
+
+---
+
+### 🔐 Your Data
+
+* Notes and images are **not encrypted**, so don't keep passwords here.
+* **Removing the extension deletes all your notes and images.** There is no backup or sync.
+* The extension asks Chrome for three permissions: `storage` to keep your notes, `clipboardWrite` to copy them, and `unlimitedStorage` because Chrome otherwise limits all your notes and images together to 10 MB, which a few screenshots can fill.
 
 ---
 
@@ -32,6 +51,7 @@ To get this extension running locally, follow these simple steps:
 
 4.  **You're All Set!**
     * The Clipboard Notes icon will now appear in your Chrome toolbar. Click it to get started.
+    * Keep the project folder where it is. Chrome treats a moved folder as a new extension, which starts without your notes.
 
 ---
 

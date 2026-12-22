@@ -1,52 +1,95 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Clipboard Notes</title>
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-    <div class="container">
-        <div class="header">
-            <div class="header-title">📋 Clipboard Notes</div>
-            <div class="header-actions">
-                <button class="header-btn" id="addNoteBtn" title="Add New Note">➕</button>
-                <button class="theme-toggle" id="themeToggle" title="Toggle Theme">☀️</button>
-            </div>
+<body class="popup">
+    <!-- Icons: 16 x 16 grid, 1.5 stroke, drawn in the text colour. Used through <use href="#i-..."> -->
+    <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+        <symbol id="i-clipboard" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="11.25" rx="1.5"></rect><path d="M6 1.75h4v2.5H6zM5.75 7.5h4.5M5.75 10.5h3"></path></symbol>
+        <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3.25v9.5M3.25 8h9.5"></path></symbol>
+        <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.25"></circle><path d="m10.25 10.25 3.5 3.5"></path></symbol>
+        <symbol id="i-close" viewBox="0 0 16 16"><path d="m4.25 4.25 7.5 7.5M11.75 4.25l-7.5 7.5"></path></symbol>
+        <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.75" y="5.75" width="8" height="8" rx="1.5"></rect><path d="M3.5 10.25h-.25a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v.25"></path></symbol>
+        <symbol id="i-star" viewBox="0 0 16 16"><path d="M8 1.9 9.75 5.85 14.05 6.3 10.85 9.2 11.75 13.45 8 11.3 4.25 13.45 5.15 9.2 1.95 6.3 6.25 5.85Z"></path></symbol>
+        <symbol id="i-edit" viewBox="0 0 16 16"><path d="M10.75 2.75a1.4 1.4 0 0 1 2 0l.5.5a1.4 1.4 0 0 1 0 2L5.5 13l-3.25.75L3 10.5ZM9.25 4.25l2.5 2.5"></path></symbol>
+        <symbol id="i-delete" viewBox="0 0 16 16"><path d="M2.75 4.25h10.5M6 4.25v-1.5a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 .75.75v1.5M4 4.25l.6 8.6a1 1 0 0 0 1 .9h4.8a1 1 0 0 0 1-.9l.6-8.6M6.75 7v4M9.25 7v4"></path></symbol>
+        <symbol id="i-image" viewBox="0 0 16 16"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.5"></rect><circle cx="5.25" cy="6.25" r="1"></circle><path d="m2.25 12 3.5-3 2.25 1.75L11 7.5l3 3"></path></symbol>
+        <symbol id="i-check" viewBox="0 0 16 16"><path d="m3.25 8.5 3.25 3.25 6.25-7"></path></symbol>
+        <symbol id="i-alert" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"></circle><path d="M8 5v3.5M8 11v.01"></path></symbol>
+        <symbol id="i-spinner" viewBox="0 0 16 16"><path d="M8 2.25A5.75 5.75 0 1 1 2.25 8"></path></symbol>
+        <symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.75"></circle><path d="M8 1.5v1M8 13.5v1M1.5 8h1M13.5 8h1M3.4 3.4l.7.7M11.9 11.9l.7.7M12.6 3.4l-.7.7M4.1 11.9l-.7.7"></path></symbol>
+        <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.5 9.5A5.75 5.75 0 0 1 6.5 2.5a5.75 5.75 0 1 0 7 7Z"></path></symbol>
+    </svg>
+
+    <header class="header">
+        <h1><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg>Clipboard Notes</h1>
+        <button type="button" class="btn" id="addNoteBtn"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Add note</button>
+        <button type="button" class="icon-btn" id="themeToggle"></button>
+    </header>
+
+    <div class="search" role="search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input id="searchBox" type="text" aria-label="Search notes" placeholder="Search notes" autocomplete="off" spellcheck="false" autofocus>
+        <button type="button" class="icon-btn" id="clearSearchBtn" aria-label="Clear search" title="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+
+    <!-- popup.js puts the new-note form at the top of this area, and an edit form in place of its card. -->
+    <main class="content" id="content">
+        <section class="section" id="favouritesSection" aria-labelledby="favouritesHeading" hidden>
+            <h2 id="favouritesHeading">Favourites</h2>
+            <ul id="favouritesList" role="list"></ul>
+        </section>
+
+        <section class="section" id="notesSection" aria-labelledby="notesHeading" hidden>
+            <h2 id="notesHeading">Notes</h2>
+            <ul id="notesList" role="list"></ul>
+        </section>
+
+        <div class="state" id="noNotes" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg>
+            <p class="state-title">No notes yet</p>
+            <p class="state-text" id="noNotesText">Add text you use often, or paste an image with Ctrl+V. Click a note to copy it.</p>
+            <button type="button" class="btn btn-primary" id="addFirstNoteBtn"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Add note</button>
         </div>
 
-        <input
-            type="text"
-            class="search-box"
-            id="searchBox"
-            placeholder="🔍 Search notes..."
-        >
+        <div class="state" id="noResults" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <p class="state-title" id="noResultsText"></p>
+            <button type="button" class="btn" id="showAllBtn">Clear search</button>
+        </div>
 
-        <div class="content-area" id="contentArea">
-            <div class="section" id="manualAddSection" style="display: none;">
-                <div class="section-title">New Note</div>
-                <div class="edit-form">
-                    <input type="text" id="newNoteTitle" placeholder="Note title">
-                    <textarea id="newNoteContent" placeholder="Note content"></textarea>
-                    <div class="edit-actions">
-                        <button class="save-btn" id="saveNewNoteBtn">✓ Save</button>
-                        <button class="cancel-btn" id="cancelNewNoteBtn">✕ Cancel</button>
-                    </div>
-                </div>
-            </div>
+        <div class="state" id="loadError" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+            <p class="state-title">Couldn't load your notes</p>
+            <p class="state-text">Your saved notes have not been changed.</p>
+            <button type="button" class="btn" id="retryBtn">Retry</button>
+        </div>
+    </main>
 
-            <div class="section" id="favouritesSection" style="display: none;">
-                <div class="section-title">⭐ Favourites</div>
-                <div id="favouritesContainer"></div>
-            </div>
-
-            <div class="section" id="recentSection">
-                <div class="section-title">All Notes</div>
-                <div id="recentContainer"></div>
-            </div>
+    <div class="toasts">
+        <div class="toast" id="errorToast" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+            <p id="errorText"></p>
+            <button type="button" class="icon-btn" id="dismissErrorBtn" aria-label="Dismiss" title="Dismiss"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+        </div>
+        <div class="toast" id="undoToast" hidden>
+            <p id="undoText">Note deleted</p>
+            <button type="button" class="btn undo-btn" id="undoBtn" aria-describedby="undoText">Undo</button>
+            <button type="button" class="icon-btn" id="dismissUndoBtn" aria-label="Dismiss" title="Dismiss"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
         </div>
     </div>
-    <script src="popup.js"></script>
+
+    <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+
+    <!-- What screen readers announce. The visible messages are not live, so nothing is read twice. -->
+    <p class="visually-hidden" role="status" id="statusMessage"></p>
+    <p class="visually-hidden" role="alert" id="alertMessage"></p>
+
+    <script type="module" src="popup.js"></script>
 </body>
 </html>
